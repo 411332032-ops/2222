@@ -90,6 +90,8 @@ body {
   vertical-align: middle;
 }
 
+[hidden] { display: none !important; }
+
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;

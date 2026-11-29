@@ -125,3 +125,43 @@
 .sop__source { margin: 8px 0 0; font-size: 0.8rem; color: var(--muted); }
 
 .finish { margin-top: 18px; text-align: right; }
+
+/* volume practice (scenario A) */
+.voice {
+  margin-top: 4px;
+  padding: 16px;
+  text-align: center;
+  background: #fff1d6;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+}
+.voice__title { margin: 0 0 6px; font-weight: 700; }
+.voice__line { margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; }
+.voice__meter {
+  position: relative;
+  height: 22px;
+  margin: 0 0 10px;
+  overflow: hidden;
+  background: #efe0c6;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+}
+.voice__fill {
+  width: 0;
+  height: 100%;
+  background: var(--good);
+  border-radius: 999px;
+  transition: width 0.08s linear, background 0.2s ease;
+}
+.voice__fill--low { background: var(--bad); }
+.voice__mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ink);
+}
+.voice__status { min-height: 1.6em; margin: 0 0 10px; font-weight: 700; }
+.voice__status--warn { color: var(--bad); }
+.voice__status--ok { color: var(--good); }
+.voice__actions { display: flex; gap: 10px; justify-content: center; }

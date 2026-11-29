@@ -51,6 +51,7 @@ function validateNode(nodeId, node, nodes, sopIds) {
     const at = `${where} 選項 ${i}`
     if (!isObject(choice)) return errors.push(`${at} 必須是物件`)
     if (!isText(choice.text)) errors.push(`${at} 缺少 text`)
+    if (choice.speak !== undefined && typeof choice.speak !== 'boolean') errors.push(`${at} 的 speak 必須是 true 或 false`)
     if (!MOODS.includes(choice.mood)) errors.push(`${at} 的 mood 必須是 ${MOODS.join('、')} 之一`)
     if (choice.next !== null && !Object.hasOwn(nodes, choice.next)) {
       errors.push(`${at} 的 next 指向不存在的節點 ${choice.next}`)

@@ -47,3 +47,11 @@ for (const entry of manifest.scenarios) {
     assert.equal(Math.min(...stars), 0)
   })
 }
+
+test('a-serving marks every spoken line with speak and never a stage direction', () => {
+  const entry = manifest.scenarios.find(s => s.id === 'a-serving')
+  const choices = Object.values(load(entry).nodes).flatMap(n => n.choices)
+  assert.ok(choices.some(c => c.speak === true))
+  // marking only some lines would reveal which answers are the good ones
+  for (const c of choices) assert.equal(c.speak === true, !c.text.startsWith('（'), c.text)
+})

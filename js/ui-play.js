@@ -1,6 +1,8 @@
 import { loadCatalog, loadSop } from './content.js'
 import { createSession, getNode, choose } from './engine.js'
 import { MOOD_EMOJI } from './moods.js'
+import { startMic } from './mic.js'
+import { createDetector, dbToFraction } from './volume.js'
 
 const root = document.getElementById('play')
 const LOW_SATISFACTION = 30
@@ -82,6 +84,7 @@ function buildStage(scenario) {
     sopSummary: el('summary', null, '💡 SOP 錦囊'),
     finish: el('div', 'finish'),
     announce: el('div', 'visually-hidden'),
+    voice: el('div', 'voice-host'),
   }
   ui.face.setAttribute('aria-hidden', 'true')
   // the typewriter rewrites .line every few ms, so announce each turn once, in full
@@ -107,7 +110,7 @@ function buildStage(scenario) {
   ui.sop.hidden = true
   ui.sop.append(ui.sopSummary, ui.sopBody, ui.sopSource)
   const dialogue = el('section', 'panel dialogue')
-  dialogue.append(ui.line, ui.choices, ui.sop, ui.finish, ui.announce)
+  dialogue.append(ui.line, ui.choices, ui.voice, ui.sop, ui.finish, ui.announce)
 
   const stage = el('div', 'stage')
   stage.append(visual, dialogue)
@@ -142,6 +145,117 @@ async function start() {
   if (!item.scenario) return showNotice('這個情境尚未開放。')
 
   play(item.scenario, catalog.sop)
+}
+
+const VOICE_TICK_MS = 50
+const VOICE_DONE_PAUSE_MS = 700
+const VOICE_NOTICE_MS = 1800
+const VOICE_STATUS = {
+  calibrating: ['先安靜一下，正在量環境音量…', ''],
+  silent: ['請開口，大聲唸出上面的句子', ''],
+  quiet: ['音量太小聲，請大聲一點！', 'warn'],
+  ok: ['👍 音量 OK！', 'ok'],
+  timeout: ['還是太小聲了，要再試一次嗎？', 'warn'],
+}
+
+let micBlocked = false // once the mic is refused or missing, later voice steps are skipped quietly
+let activeMic = null
+window.addEventListener('pagehide', () => activeMic?.stop())
+
+function buildVoicePanel(text) {
+  const panel = {
+    root: el('div', 'voice'),
+    fill: el('div', 'voice__fill'),
+    mark: el('div', 'voice__mark'),
+    status: el('p', 'voice__status', '請允許使用麥克風…'),
+    skip: el('button', 'btn btn--ghost', '跳過'),
+    retry: el('button', 'btn', '再試一次'),
+  }
+  panel.root.setAttribute('role', 'group')
+  panel.root.setAttribute('aria-label', '音量練習')
+  panel.status.setAttribute('role', 'status')
+  panel.mark.hidden = true
+  panel.skip.type = 'button'
+  panel.retry.type = 'button'
+  panel.retry.hidden = true
+  const meter = el('div', 'voice__meter')
+  meter.setAttribute('aria-hidden', 'true')
+  meter.append(panel.fill, panel.mark)
+  const actions = el('div', 'voice__actions')
+  actions.append(panel.retry, panel.skip)
+  panel.root.append(el('p', 'voice__title', '🎤 請大聲唸出這句話'), el('p', 'voice__line', `「${text}」`), meter, panel.status, actions)
+  return panel
+}
+
+function setVoiceStatus(panel, status) {
+  const [message, tone] = VOICE_STATUS[status]
+  if (panel.status.textContent !== message) panel.status.textContent = message
+  panel.status.className = `voice__status${tone ? ` voice__status--${tone}` : ''}`
+  panel.fill.classList.toggle('voice__fill--low', status === 'quiet')
+}
+
+function listen(panel, mic) {
+  return new Promise(resolve => {
+    let timer = null
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      clearInterval(timer)
+      resolve()
+    }
+    const begin = () => {
+      const detector = createDetector()
+      panel.retry.hidden = true
+      timer = setInterval(() => {
+        const db = mic.read()
+        const result = detector.feed(db, performance.now())
+        panel.fill.style.width = `${dbToFraction(db) * 100}%`
+        if (result.loudDb !== null) {
+          panel.mark.hidden = false
+          panel.mark.style.left = `${dbToFraction(result.loudDb) * 100}%`
+        }
+        setVoiceStatus(panel, result.status)
+        if (result.phase === 'loud') {
+          clearInterval(timer)
+          setTimeout(finish, VOICE_DONE_PAUSE_MS)
+        } else if (result.phase === 'timeout') {
+          clearInterval(timer)
+          panel.retry.hidden = false
+          panel.retry.focus()
+        }
+      }, VOICE_TICK_MS)
+    }
+    panel.skip.addEventListener('click', finish)
+    panel.retry.addEventListener('click', begin)
+    begin()
+  })
+}
+
+// Practice step: the trainee reads the chosen line aloud and watches a live volume bar.
+// It never blocks the scenario: skip, no microphone and denied permission all just continue.
+async function voiceStep(ui, text) {
+  if (micBlocked) return
+  const panel = buildVoicePanel(text)
+  ui.choices.hidden = true
+  ui.voice.replaceChildren(panel.root)
+  panel.skip.focus()
+  try {
+    try {
+      activeMic = await startMic()
+    } catch (e) {
+      micBlocked = true
+      panel.status.textContent = e.message === 'mic-denied' ? '沒有取得麥克風權限，略過音量練習。' : '找不到麥克風，略過音量練習。'
+      await new Promise(resolve => setTimeout(resolve, VOICE_NOTICE_MS))
+      return
+    }
+    await listen(panel, activeMic)
+  } finally {
+    activeMic?.stop()
+    activeMic = null
+    ui.voice.replaceChildren()
+    ui.choices.hidden = false
+  }
 }
 
 function play(scenario, sopList) {
@@ -197,6 +311,13 @@ function play(scenario, sopList) {
 
     const node = getNode(session, scenario)
     const picked = node.choices[index]
+    if (picked.speak) {
+      try {
+        await voiceStep(ui, picked.text)
+      } catch {
+        // the volume practice is optional: never let it freeze the scenario
+      }
+    }
     session = choose(session, scenario, index)
     ui.bubble.classList.remove('bubble--idle')
     ui.bubble.textContent = `你：${picked.text}`

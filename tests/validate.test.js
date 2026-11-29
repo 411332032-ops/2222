@@ -88,3 +88,9 @@ test('non-object input returns errors instead of throwing', () => {
 test('rejects unknown effect dimension (typo)', () => {
   assert.ok(errs(m => (m.nodes.n1.choices[0].effect.satsifaction = 5)).some(e => e.includes('satsifaction')))
 })
+
+test('speak must be a boolean when present', () => {
+  assert.deepEqual(errs(m => (m.nodes.n1.choices[1].speak = true)), [])
+  assert.ok(errs(m => (m.nodes.n1.choices[1].speak = 'yes')).some(e => e.includes('speak')))
+  assert.ok(errs(m => (m.nodes.n1.choices[1].speak = 1)).some(e => e.includes('speak')))
+})
