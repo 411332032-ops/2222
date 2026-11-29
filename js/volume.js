@@ -21,6 +21,11 @@ export function samplesToDb(samples) {
   return rms < 1e-5 ? SILENCE_DB : 20 * Math.log10(rms)
 }
 
+/** The words to read aloud: the choice text without bracketed stage directions. */
+export function spokenLine(text) {
+  return text.replace(/[（(][^）)]*[）)]/g, '').replace(/\s+/g, ' ').trim()
+}
+
 /** Position of a level on the on-screen meter, 0..1. */
 export function dbToFraction(db) {
   return Math.max(0, Math.min(1, (db - METER_MIN_DB) / -METER_MIN_DB))

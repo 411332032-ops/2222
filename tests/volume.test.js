@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { samplesToDb, dbToFraction, createDetector, HOLD_MS, TIMEOUT_MS, CALIBRATION_MS } from '../js/volume.js'
+import { samplesToDb, dbToFraction, createDetector, spokenLine, HOLD_MS, TIMEOUT_MS, CALIBRATION_MS } from '../js/volume.js'
 
 const STEP = 50
 
@@ -110,4 +110,13 @@ test('once finished the phase stays finished', () => {
   const [done, t2] = run(d, t, 1000, -30)
   assert.equal(done.phase, 'loud')
   assert.equal(d.feed(-90, t2).phase, 'loud')
+})
+
+test('spokenLine drops bracketed stage directions and keeps what is said', () => {
+  assert.equal(spokenLine('好的。（轉身離開）'), '好的。')
+  assert.equal(spokenLine('（小聲快速）呃……這是……燉菜。'), '呃……這是……燉菜。')
+  assert.equal(spokenLine('（沒有回應，轉身離開）'), '')
+  assert.equal(spokenLine('（沉默地站著）'), '')
+  assert.equal(spokenLine('您好，這是燉菜。'), '您好，這是燉菜。')
+  assert.equal(spokenLine('  Hello (waves) there '), 'Hello there')
 })

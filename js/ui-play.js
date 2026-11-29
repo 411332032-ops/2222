@@ -2,7 +2,7 @@ import { loadCatalog, loadSop } from './content.js'
 import { createSession, getNode, choose } from './engine.js'
 import { MOOD_EMOJI } from './moods.js'
 import { startMic } from './mic.js'
-import { createDetector, dbToFraction } from './volume.js'
+import { createDetector, dbToFraction, spokenLine } from './volume.js'
 
 const root = document.getElementById('play')
 const LOW_SATISFACTION = 30
@@ -311,9 +311,10 @@ function play(scenario, sopList) {
 
     const node = getNode(session, scenario)
     const picked = node.choices[index]
-    if (picked.speak) {
+    const line = spokenLine(picked.text)
+    if (picked.speak && line) {
       try {
-        await voiceStep(ui, picked.text)
+        await voiceStep(ui, line)
       } catch {
         // the volume practice is optional: never let it freeze the scenario
       }
