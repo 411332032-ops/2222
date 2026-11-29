@@ -18,23 +18,23 @@
       "customer": "什麼？你剛剛說什麼？我聽不清楚耶。",
       "choices": [
         { "text": "（再小聲重複一次）燉菜。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "angry", "next": "n3", "sop": "serving-intro" },
-        { "text": "不好意思！我再說一次：這是葡萄牙炸蝦肉丸蕃茄燉菜，鍋子很燙，請小心。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "neutral", "next": "n3", "speak": true },
-        { "text": "就燉菜啊。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro", "speak": true }
+        { "text": "不好意思！我再說一次：這是葡萄牙炸蝦肉丸蕃茄燉菜，鍋子很燙，請小心。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "neutral", "next": "n3" },
+        { "text": "就燉菜啊。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro" }
       ]
     },
     "n2b": {
       "customer": "這道裡面有什麼？有蝦子嗎？",
       "choices": [
-        { "text": "不太清楚耶，應該有吧。", "effect": { "satisfaction": -10, "professional": -15, "friendly": 0 }, "mood": "worried", "next": "n3", "sop": "menu-faq", "speak": true },
-        { "text": "有的，菜單上寫是酥炸牛肉丸和海蝦球，搭配南歐風香料蕃茄燉菜。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3", "speak": true },
-        { "text": "你看一下就知道啦。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro", "speak": true }
+        { "text": "不太清楚耶，應該有吧。", "effect": { "satisfaction": -10, "professional": -15, "friendly": 0 }, "mood": "worried", "next": "n3", "sop": "menu-faq" },
+        { "text": "有的，菜單上寫是酥炸牛肉丸和海蝦球，搭配南歐風香料蕃茄燉菜。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3" },
+        { "text": "你看一下就知道啦。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro" }
       ]
     },
     "n3": {
       "customer": "好，謝謝。對了，可以幫我們加一杯水嗎？",
       "choices": [
-        { "text": "好的，馬上為您送來！", "effect": { "satisfaction": 10, "professional": 5, "friendly": 10 }, "mood": "happy", "next": null, "speak": true },
-        { "text": "等一下喔，我忙完這桌。", "effect": { "satisfaction": -10, "professional": -5, "friendly": -5 }, "mood": "worried", "next": null, "speak": true },
+        { "text": "好的，馬上為您送來！", "effect": { "satisfaction": 10, "professional": 5, "friendly": 10 }, "mood": "happy", "next": null },
+        { "text": "等一下喔，我忙完這桌。", "effect": { "satisfaction": -10, "professional": -5, "friendly": -5 }, "mood": "worried", "next": null },
         { "text": "（沒有回應，轉身離開）", "effect": { "satisfaction": -20, "professional": -15, "friendly": -20 }, "mood": "angry", "next": null, "sop": "serving-intro" }
       ]
     }

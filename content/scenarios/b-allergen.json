@@ -17,25 +17,25 @@
     "n2a": {
       "customer": "你這樣說我怎麼敢吃？請你找店長來！",
       "choices": [
-        { "text": "好的，我馬上請店長過來，也請廚房確認成分。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "worried", "next": "n3", "speak": true },
-        { "text": "我們真的沒有放啦，您不要太緊張。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -10 }, "mood": "angry", "next": "n3", "sop": "allergen-check", "speak": true },
+        { "text": "好的，我馬上請店長過來，也請廚房確認成分。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "worried", "next": "n3" },
+        { "text": "我們真的沒有放啦，您不要太緊張。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -10 }, "mood": "angry", "next": "n3", "sop": "allergen-check" },
         { "text": "（沉默地站著）", "effect": { "satisfaction": -15, "professional": -10, "friendly": -10 }, "mood": "confused", "next": "n3", "sop": "complaint-response" }
       ]
     },
     "n2b": {
       "customer": "好，謝謝你。如果廚房也不能確定，我就要換一道了，你有什麼建議嗎？",
       "choices": [
-        { "text": "好的，我確認完會如實告訴您。需要換的話，我也會先向廚房確認新餐點的成分，再推薦給您。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3", "speak": true },
-        { "text": "那您可以點別道啊。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -15 }, "mood": "confused", "next": "n3", "sop": "allergen-check", "speak": true },
-        { "text": "您吃吃看就知道了。", "effect": { "satisfaction": -25, "professional": -20, "friendly": -10 }, "mood": "angry", "next": "n3", "sop": "allergen-check", "speak": true }
+        { "text": "好的，我確認完會如實告訴您。需要換的話，我也會先向廚房確認新餐點的成分，再推薦給您。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3" },
+        { "text": "那您可以點別道啊。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -15 }, "mood": "confused", "next": "n3", "sop": "allergen-check" },
+        { "text": "您吃吃看就知道了。", "effect": { "satisfaction": -25, "professional": -20, "friendly": -10 }, "mood": "angry", "next": "n3", "sop": "allergen-check" }
       ]
     },
     "n3": {
       "customer": "好吧。那我想改點英式炸魚薯條，可以幫我跟廚房說我會過敏嗎？",
       "choices": [
-        { "text": "當然可以。我會把堅果過敏寫在點單上，也請廚房確認炸魚和薯條的成分與油炸方式，確認後再為您送餐。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 10 }, "mood": "happy", "next": null, "speak": true },
-        { "text": "炸魚薯條沒有堅果，放心點。", "effect": { "satisfaction": -25, "professional": -20, "friendly": -5 }, "mood": "angry", "next": null, "sop": "allergen-check", "speak": true },
-        { "text": "不用特別講吧，廚房都會注意。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "confused", "next": null, "sop": "allergen-check", "speak": true }
+        { "text": "當然可以。我會把堅果過敏寫在點單上，也請廚房確認炸魚和薯條的成分與油炸方式，確認後再為您送餐。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 10 }, "mood": "happy", "next": null },
+        { "text": "炸魚薯條沒有堅果，放心點。", "effect": { "satisfaction": -25, "professional": -20, "friendly": -5 }, "mood": "angry", "next": null, "sop": "allergen-check" },
+        { "text": "不用特別講吧，廚房都會注意。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "confused", "next": null, "sop": "allergen-check" }
       ]
     }
   }

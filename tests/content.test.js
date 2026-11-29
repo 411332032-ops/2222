@@ -49,10 +49,16 @@ for (const entry of manifest.scenarios) {
 }
 
 for (const entry of manifest.scenarios) {
-  test(`${entry.id}: every spoken line is marked speak, lines that open with a stage direction are not`, () => {
-    const choices = Object.values(load(entry).nodes).flatMap(n => n.choices)
-    assert.ok(choices.some(c => c.speak === true))
-    // marking only some lines would reveal which answers are the good ones
-    for (const c of choices) assert.equal(c.speak === true, !c.text.startsWith('（'), c.text)
+  test(`${entry.id}: volume practice only on the first round`, () => {
+    const scenario = load(entry)
+    for (const [id, node] of Object.entries(scenario.nodes)) {
+      if (id === scenario.start) {
+        // marking only some lines would reveal which answers are the good ones
+        for (const c of node.choices) assert.equal(c.speak === true, !c.text.startsWith('（'), c.text)
+      } else {
+        for (const c of node.choices) assert.equal(c.speak, undefined, `${id}: ${c.text}`)
+      }
+    }
+    assert.ok(scenario.nodes[scenario.start].choices.some(c => c.speak === true))
   })
 }
