@@ -1,4 +1,4 @@
-import { validateScenario } from './validate.js'
+import { validateLevel } from './levels.js'
 
 const MANIFEST_URL = 'content/manifest.json'
 
@@ -22,7 +22,7 @@ async function loadItem(meta, sopIds, fetchFn) {
   if (meta.type === 'ai-chat') return { meta, scenario: null, error: null }
   try {
     const scenario = JSON.parse(await fetchText(fetchFn, meta.file))
-    const problems = validateScenario(scenario, sopIds)
+    const problems = validateLevel(scenario, sopIds)
     if (problems.length) return { meta, scenario: null, error: problems.join('；') }
     return { meta, scenario, error: null }
   } catch (e) {

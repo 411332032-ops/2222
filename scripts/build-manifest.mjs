@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { validateScenario } from '../js/validate.js'
+import { validateLevel } from '../js/levels.js'
 
 const readText = file => fs.readFileSync(file, 'utf8').replace(/^﻿/, '')
 
@@ -31,7 +31,7 @@ export function buildManifest(rootDir) {
       errors.push(`${file}: JSON 格式錯誤（${e.message}）`)
       continue
     }
-    const problems = validateScenario(data, sopIds)
+    const problems = validateLevel(data, sopIds)
     if (data?.id !== file.slice(0, -'.json'.length)) problems.push(`id「${data?.id}」與檔名不一致`)
     if (problems.length) {
       errors.push(...problems.map(p => `${file}: ${p}`))
@@ -40,7 +40,7 @@ export function buildManifest(rootDir) {
     scenarios.push({
       id: data.id,
       file: `content/scenarios/${file}`,
-      type: data.type === 'ai-chat' ? 'ai-chat' : 'script',
+      type: data.type ?? 'script',
       title: data.title,
       icon: data.icon,
       tag: data.tag,

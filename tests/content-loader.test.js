@@ -80,3 +80,15 @@ test('loadSop returns the file text and throws on failure', async () => {
   assert.equal(await loadSop({ file: 'content/sop/x.md' }, fetchFn), '<b>hi</b>\n- a')
   await assert.rejects(loadSop({ file: 'content/sop/none.md' }, fetchFn))
 })
+
+test('a level file with an unsupported type only breaks its own card', async () => {
+  const fetchFn = fakeFetch({
+    'content/manifest.json': manifest([meta('ok'), meta('weird')]),
+    'content/scenarios/ok.json': JSON.stringify(scenario('ok')),
+    'content/scenarios/weird.json': JSON.stringify({ ...scenario('weird'), type: 'bogus' }),
+  })
+  const { items } = await loadCatalog(fetchFn)
+  assert.equal(items[0].error, null)
+  assert.ok(items[1].error.includes('不支援'))
+  assert.equal(items[1].scenario, null)
+})

@@ -98,3 +98,10 @@ test('sop files with a 【草稿】 line are flagged draft in the manifest', () 
   assert.equal(byId['final-one'].draft, false)
   assert.equal(byId['mentions'].draft, false)
 })
+
+test('an unsupported level type fails the build and names the file and the type', () => {
+  const bogus = { ...scenario('x-bogus'), type: 'bogus' }
+  const root = makeRoot({ 'content/scenarios/x-bogus.json': json(bogus) })
+  const { errors } = buildManifest(root)
+  assert.ok(errors.some(e => e.startsWith('x-bogus.json') && e.includes('bogus')))
+})

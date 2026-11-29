@@ -8,6 +8,7 @@ import { createSession, choose, starRating } from '../js/engine.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const { manifest, errors } = buildManifest(root)
+const scripts = manifest.scenarios.filter(s => s.type === 'script')
 const load = entry => JSON.parse(fs.readFileSync(path.join(root, entry.file), 'utf8'))
 
 // every complete play-through as { choiceIndexes, session }
@@ -27,10 +28,9 @@ test('real content builds without errors', () => {
 
 test('all eight scenarios exist', () => {
   assert.deepEqual(manifest.scenarios.map(s => s.id), ['a-serving', 'b-allergen', 'c-spice', 'd-complaint', 'e-wrong-order', 'f-quality', 'g-billing', 'h-crowd'])
-  assert.ok(manifest.scenarios.every(s => s.type === 'script'))
 })
 
-for (const entry of manifest.scenarios) {
+for (const entry of scripts) {
   test(`${entry.id}: shape of the dialogue tree`, () => {
     const scenario = load(entry)
     for (const [id, node] of Object.entries(scenario.nodes)) {
@@ -48,7 +48,7 @@ for (const entry of manifest.scenarios) {
   })
 }
 
-for (const entry of manifest.scenarios) {
+for (const entry of scripts) {
   test(`${entry.id}: volume practice only on the first round`, () => {
     const scenario = load(entry)
     for (const [id, node] of Object.entries(scenario.nodes)) {
