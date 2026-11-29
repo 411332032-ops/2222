@@ -1,0 +1,49 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { buildManifest } from '../scripts/build-manifest.mjs'
+import { createSession, choose, starRating } from '../js/engine.js'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const { manifest, errors } = buildManifest(root)
+const load = entry => JSON.parse(fs.readFileSync(path.join(root, entry.file), 'utf8'))
+
+// every complete play-through as { choiceIndexes, session }
+function allPlaythroughs(scenario) {
+  const out = []
+  const walk = (session, path) => {
+    if (session.finished) return out.push({ path, session })
+    scenario.nodes[session.nodeId].choices.forEach((_, i) => walk(choose(session, scenario, i), [...path, i]))
+  }
+  walk(createSession(scenario), [])
+  return out
+}
+
+test('real content builds without errors', () => {
+  assert.deepEqual(errors, [])
+})
+
+test('the four phase-one scenarios exist', () => {
+  assert.deepEqual(manifest.scenarios.map(s => s.id), ['a-serving', 'b-allergen', 'c-spice', 'd-complaint'])
+  assert.ok(manifest.scenarios.every(s => s.type === 'script'))
+})
+
+for (const entry of manifest.scenarios) {
+  test(`${entry.id}: shape of the dialogue tree`, () => {
+    const scenario = load(entry)
+    for (const [id, node] of Object.entries(scenario.nodes)) {
+      assert.ok(node.choices.length >= 3 && node.choices.length <= 4, `${id} has ${node.choices.length} choices`)
+    }
+    const depths = allPlaythroughs(scenario).map(p => p.path.length)
+    assert.ok(Math.max(...depths) >= 3 && Math.max(...depths) <= 4, `longest path ${Math.max(...depths)}`)
+    assert.ok(Object.values(scenario.nodes).some(n => n.choices.some(c => c.sop)), 'at least one SOP hint')
+  })
+
+  test(`${entry.id}: best path earns 3 stars, worst path earns 0`, () => {
+    const stars = allPlaythroughs(load(entry)).map(p => starRating(p.session))
+    assert.equal(Math.max(...stars), 3)
+    assert.equal(Math.min(...stars), 0)
+  })
+}

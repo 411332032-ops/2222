@@ -1,0 +1,42 @@
+{
+  "id": "b-allergen",
+  "title": "過敏原與成分突擊",
+  "icon": "🥜",
+  "tag": "不熟過敏原",
+  "customer": { "name": "王小姐", "mood": "worried" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "請問這道菜有花生嗎？我會過敏。",
+      "choices": [
+        { "text": "應該沒有吧……", "effect": { "satisfaction": -20, "professional": -10, "friendly": 0 }, "mood": "angry", "next": "n2a", "sop": "allergen-check" },
+        { "text": "菜單上沒寫就是沒有啦。", "effect": { "satisfaction": -25, "professional": -15, "friendly": -10 }, "mood": "angry", "next": "n2a", "sop": "allergen-check" },
+        { "text": "我先去跟廚房確認成分，請您稍等一下。", "effect": { "satisfaction": 15, "professional": 10, "friendly": 5 }, "mood": "happy", "next": "n2b" }
+      ]
+    },
+    "n2a": {
+      "customer": "你這樣說我怎麼敢吃？請你叫主管來！",
+      "choices": [
+        { "text": "好的，我馬上請店長過來，也請廚房確認成分。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "worried", "next": "n3" },
+        { "text": "我們真的沒有放啦，您不要太緊張。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -10 }, "mood": "angry", "next": "n3", "sop": "allergen-check" },
+        { "text": "（沉默地站著）", "effect": { "satisfaction": -15, "professional": -10, "friendly": -10 }, "mood": "confused", "next": "n3" }
+      ]
+    },
+    "n2b": {
+      "customer": "謝謝你。那這道菜的醬汁裡有堅果嗎？",
+      "choices": [
+        { "text": "廚房說醬汁含有花生粉，這道菜不適合您，我推薦不含堅果的清蒸魚。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3" },
+        { "text": "醬汁我也不確定，您吃吃看？", "effect": { "satisfaction": -25, "professional": -20, "friendly": -10 }, "mood": "angry", "next": "n3", "sop": "allergen-check" },
+        { "text": "我再去確認一次，順便幫您找不含堅果的替代菜色。", "effect": { "satisfaction": 12, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n3" }
+      ]
+    },
+    "n3": {
+      "customer": "好吧。那我想換一道菜，有推薦的嗎？",
+      "choices": [
+        { "text": "清蒸鱸魚不含堅果，廚房確認過了。需要我跟廚房說您會過敏嗎？", "effect": { "satisfaction": 15, "professional": 15, "friendly": 10 }, "mood": "happy", "next": null },
+        { "text": "隨便點都可以啦。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "confused", "next": null },
+        { "text": "我們的招牌是宮保雞丁。", "effect": { "satisfaction": -25, "professional": -20, "friendly": -5 }, "mood": "angry", "next": null, "sop": "allergen-check" }
+      ]
+    }
+  }
+}

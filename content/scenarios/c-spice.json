@@ -1,0 +1,42 @@
+{
+  "id": "c-spice",
+  "title": "辣度與招牌推薦",
+  "icon": "🌶️",
+  "tag": "推薦話術",
+  "customer": { "name": "林同學", "mood": "neutral" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "我不太能吃辣，有什麼推薦的嗎？",
+      "choices": [
+        { "text": "我們每道菜都不辣啦。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -5 }, "mood": "angry", "next": "n2a", "sop": "spice-recommend" },
+        { "text": "招牌是麻辣鍋，大家都愛點！", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "confused", "next": "n2a", "sop": "spice-recommend" },
+        { "text": "沒問題！我們的辣度分不辣、小辣、中辣，請問您平常能接受到哪個程度呢？", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "happy", "next": "n2b" }
+      ]
+    },
+    "n2a": {
+      "customer": "呃……可是我剛剛說我不能吃辣耶。",
+      "choices": [
+        { "text": "抱歉！我重新為您推薦：不辣的蔥油雞和蒜蓉青菜都很受歡迎。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "neutral", "next": "n3" },
+        { "text": "那您就選小辣試試看吧。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "angry", "next": "n3", "sop": "spice-recommend" },
+        { "text": "這樣喔……那我不知道了。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -15 }, "mood": "confused", "next": "n3" }
+      ]
+    },
+    "n2b": {
+      "customer": "小辣就可以了。那你們的招牌是什麼？",
+      "choices": [
+        { "text": "招牌是紅燒牛肉麵，湯頭燉六小時，小辣版本很順口。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3" },
+        { "text": "都不錯，都可以。", "effect": { "satisfaction": -10, "professional": -10, "friendly": -5 }, "mood": "neutral", "next": "n3", "sop": "spice-recommend" },
+        { "text": "招牌是特辣的，不過您應該吃不了。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3" }
+      ]
+    },
+    "n3": {
+      "customer": "那我要一碗小辣的，還有什麼配菜適合搭配嗎？",
+      "choices": [
+        { "text": "涼拌小黃瓜很爽口，搭小辣牛肉麵剛剛好，需要幫您加點嗎？", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "happy", "next": null },
+        { "text": "配菜隨便點就好。", "effect": { "satisfaction": -10, "professional": -10, "friendly": -10 }, "mood": "neutral", "next": null },
+        { "text": "不用配菜吧，點太多會吃不完。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -10 }, "mood": "angry", "next": null, "sop": "spice-recommend" }
+      ]
+    }
+  }
+}
