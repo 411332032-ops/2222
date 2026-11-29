@@ -1,0 +1,87 @@
+:root {
+  --bg: #fff4e2;
+  --bg-deep: #f6dcb4;
+  --ink: #2b1d16;
+  --muted: #7a6657;
+  --card: #fffdf8;
+  --accent: #d9482b;
+  --accent-dark: #a8331b;
+  --gold: #f2b134;
+  --good: #2f9e6b;
+  --bad: #d93b3b;
+  --line: #e8d3b0;
+  --radius: 18px;
+  --shadow: 0 6px 0 rgba(120, 70, 30, 0.14), 0 14px 30px rgba(120, 70, 30, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(242, 177, 52, 0.25), transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(217, 72, 43, 0.14), transparent 45%),
+    var(--bg);
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+.site-header { text-align: center; margin-bottom: 28px; }
+.site-header h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: 0.04em; }
+.site-header p { margin: 6px 0 0; color: var(--muted); }
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 4px 0 var(--accent-dark);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-dark); }
+.btn:focus-visible, .card:focus-visible, .choice:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.btn--ghost {
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 4px 0 var(--line);
+  border: 2px solid var(--line);
+}
+
+.notice {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+  background: var(--card);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+.notice .btn { margin-top: 8px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
