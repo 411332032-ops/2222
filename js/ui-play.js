@@ -7,6 +7,8 @@ const LOW_SATISFACTION = 30
 const TYPE_DELAY_MS = 35
 const REACTION_PAUSE_MS = 700
 const AUTO_RESULT_MS = 1400
+const MOOD_LABELS = { happy: '開心', worried: '擔心', angry: '生氣', confused: '困惑', neutral: '平靜' }
+const SKIP_KEYS = ['Enter', ' ', 'Escape']
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function el(tag, className, text) {
@@ -18,6 +20,7 @@ function el(tag, className, text) {
 
 function showNotice(message, { retry } = {}) {
   const box = el('div', 'notice')
+  box.setAttribute('role', 'alert')
   box.append(el('p', null, message))
   if (retry) {
     const button = el('button', 'btn', '重試')
@@ -43,9 +46,16 @@ function typewrite(target, text) {
     const finish = () => {
       clearInterval(timer)
       target.removeEventListener('click', finish)
+      document.removeEventListener('keydown', onKey)
       target.textContent = text
       resolve()
     }
+    const onKey = e => {
+      if (!SKIP_KEYS.includes(e.key)) return
+      e.preventDefault()
+      finish()
+    }
+    document.addEventListener('keydown', onKey)
     const timer = setInterval(() => {
       shown += 1
       target.textContent = chars.slice(0, shown).join('')
@@ -71,9 +81,12 @@ function buildStage(scenario) {
     sopSource: el('p', 'sop__source'),
     sopSummary: el('summary', null, '💡 SOP 錦囊'),
     finish: el('div', 'finish'),
+    announce: el('div', 'visually-hidden'),
   }
   ui.face.setAttribute('aria-hidden', 'true')
-  ui.line.setAttribute('aria-live', 'polite')
+  // the typewriter rewrites .line every few ms, so announce each turn once, in full
+  ui.announce.setAttribute('role', 'status')
+  ui.announce.setAttribute('aria-live', 'polite')
 
   const label = el('div', 'meter__label')
   label.append(el('span', null, '❤ 顧客滿意度'), ui.value)
@@ -94,7 +107,7 @@ function buildStage(scenario) {
   ui.sop.hidden = true
   ui.sop.append(ui.sopSummary, ui.sopBody, ui.sopSource)
   const dialogue = el('section', 'panel dialogue')
-  dialogue.append(ui.line, ui.choices, ui.sop, ui.finish)
+  dialogue.append(ui.line, ui.choices, ui.sop, ui.finish, ui.announce)
 
   const stage = el('div', 'stage')
   stage.append(visual, dialogue)
@@ -156,6 +169,7 @@ function play(scenario, sopList) {
     const node = getNode(session, scenario)
     ui.choices.replaceChildren()
     ui.line.textContent = ''
+    ui.announce.textContent = `${scenario.customer.name}（${MOOD_LABELS[session.mood]}）：${node.customer}`
     await typewrite(ui.line, node.customer)
 
     const hint = node.choices.find(c => c.sop)?.sop
@@ -171,6 +185,7 @@ function play(scenario, sopList) {
       li.append(button)
       ui.choices.append(li)
     })
+    ui.choices.querySelector('button')?.focus({ preventScroll: true })
   }
 
   let locked = false
@@ -203,6 +218,7 @@ function finishPlay(ui, scenario, session, autoGo) {
   const link = el('a', 'btn', '查看結算 →')
   link.href = url
   ui.finish.replaceChildren(link)
+  link.focus()
   if (autoGo) setTimeout(() => (location.href = url), reducedMotion ? 0 : AUTO_RESULT_MS)
 }
 

@@ -41,6 +41,7 @@ function renderCard(item, index) {
   if (playable) {
     const stars = getBestStars(meta.id)
     const starsEl = el('p', 'card__stars', starsText(stars))
+    starsEl.setAttribute('role', 'img')
     starsEl.setAttribute('aria-label', `最佳成績 ${stars} 顆星`)
     card.append(starsEl)
   } else if (error) {

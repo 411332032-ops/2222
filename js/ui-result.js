@@ -57,6 +57,7 @@ function countUp(target, to) {
 
 function renderStars(stars) {
   const wrap = el('div', 'stars')
+  wrap.setAttribute('role', 'img')
   wrap.setAttribute('aria-label', `${stars} 顆星`)
   for (let i = 0; i < 3; i++) {
     const star = el('span', `star pop-in${i < stars ? ' star--on' : ''}`, i < stars ? '★' : '☆')
