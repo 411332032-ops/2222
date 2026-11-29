@@ -1,0 +1,10 @@
+{
+  "name": "restaurant-rpg-training",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "build:manifest": "node scripts/build-manifest.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}
