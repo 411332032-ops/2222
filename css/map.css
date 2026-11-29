@@ -57,7 +57,7 @@ a.card:hover { transform: translateY(-6px) scale(1.03); border-color: var(--gold
 
 .card--disabled { filter: grayscale(0.85); opacity: 0.7; }
 .card--error { border-color: var(--bad); }
-.card--error .card__status { color: var(--bad); }
+.card--error .card__status { color: var(--bad-text); }
 
 @media (max-width: 480px) {
   .quest-list { gap: 28px; }

@@ -162,6 +162,6 @@
   background: var(--ink);
 }
 .voice__status { min-height: 1.6em; margin: 0 0 10px; font-weight: 700; }
-.voice__status--warn { color: var(--bad); }
-.voice__status--ok { color: var(--good); }
+.voice__status--warn { color: var(--bad-text); }
+.voice__status--ok { color: var(--good-text); }
 .voice__actions { display: flex; gap: 10px; justify-content: center; }
