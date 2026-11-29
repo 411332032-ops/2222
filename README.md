@@ -23,7 +23,7 @@ npm test                 # 執行自動測試
 - `content/scenarios/<id>.json`：一個情境一個檔案，檔名必須和檔案內的 `id` 一致。
 - `content/sop/<id>.md`：SOP 或 FAQ。第一行 `# 標題` 會當成顯示的名稱。情境選項用 `"sop": "<id>"` 指向它。
 
-情境檔的格式（對話樹、`mood`、`effect`、評分規則）請看 [設計規格第 4 到 6 節](docs/superpowers/specs/2026-11-29-restaurant-rpg-training-design.md)。目前的四個情境和 SOP 是範例，請替換成餐廳真實的內容。
+情境檔的格式（對話樹、`mood`、`effect`、評分規則）請看 [設計規格第 4 到 6 節](docs/superpowers/specs/2026-11-29-restaurant-rpg-training-design.md)。目前的情境使用季風沙丘菜單上的真實菜名與標示（依 2024 年 5 月的菜單圖片整理）。SOP 是**草稿**，每份開頭都標明待店長確認，請對照店裡實際的規定修改後再定稿。
 
 建置腳本會檢查每個情境：JSON 是否合法、必填欄位、`next` 和 `sop` 是否指到存在的目標、對話樹有沒有迴圈。有錯誤時會指出檔名與原因，並且不會部署。
 

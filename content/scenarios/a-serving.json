@@ -9,33 +9,33 @@
     "n1": {
       "customer": "欸，菜來了嗎？我們點的是哪一道啊？",
       "choices": [
-        { "text": "（小聲快速）呃……這是……宮保雞丁。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "confused", "next": "n2a", "sop": "serving-intro" },
-        { "text": "您好，這是您點的宮保雞丁，小心燙，請慢用。", "effect": { "satisfaction": 5, "professional": 5, "friendly": 5 }, "mood": "neutral", "next": "n2b" },
-        { "text": "久等了！這是您點的宮保雞丁，盤子很燙請小心，需要我幫您分菜嗎？", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "happy", "next": "n2b" }
+        { "text": "（小聲快速）呃……這是……燉菜。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "confused", "next": "n2a", "sop": "serving-intro" },
+        { "text": "您好，這是葡萄牙炸蝦肉丸蕃茄燉菜，請慢用。", "effect": { "satisfaction": 5, "professional": 5, "friendly": 5 }, "mood": "neutral", "next": "n2b" },
+        { "text": "久等了！這是您點的葡萄牙炸蝦肉丸蕃茄燉菜，鍋子很燙，我放在桌子中間，請小心。", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "happy", "next": "n2b" }
       ]
     },
     "n2a": {
       "customer": "什麼？你剛剛說什麼？我聽不清楚耶。",
       "choices": [
-        { "text": "（再小聲重複一次）宮保雞丁。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "angry", "next": "n3", "sop": "serving-intro" },
-        { "text": "不好意思！我再說一次：這是宮保雞丁，有花生和辣椒。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "neutral", "next": "n3" },
-        { "text": "就宮保雞丁啊。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro" }
+        { "text": "（再小聲重複一次）燉菜。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "angry", "next": "n3", "sop": "serving-intro" },
+        { "text": "不好意思！我再說一次：這是葡萄牙炸蝦肉丸蕃茄燉菜，鍋子很燙，請小心。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "neutral", "next": "n3" },
+        { "text": "就燉菜啊。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro" }
       ]
     },
     "n2b": {
-      "customer": "這道菜是怎麼做的？會很辣嗎？",
+      "customer": "這道裡面有什麼？有蝦子嗎？",
       "choices": [
-        { "text": "不太清楚耶，我幫您問一下。", "effect": { "satisfaction": -10, "professional": -15, "friendly": 0 }, "mood": "worried", "next": "n3", "sop": "serving-intro" },
-        { "text": "宮保雞丁微辣，用雞腿肉、花生和乾辣椒快炒，口感偏香辣。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3" },
-        { "text": "很辣，您自己看看吧。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro" }
+        { "text": "不太清楚耶，應該有吧。", "effect": { "satisfaction": -10, "professional": -15, "friendly": 0 }, "mood": "worried", "next": "n3", "sop": "menu-faq" },
+        { "text": "有的，菜單上寫是酥炸牛肉丸和海蝦球，搭配南歐風香料蕃茄燉菜。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3" },
+        { "text": "你看一下就知道啦。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro" }
       ]
     },
     "n3": {
-      "customer": "好，謝謝。對了，可以幫我們加一壺水嗎？",
+      "customer": "好，謝謝。對了，可以幫我們加一杯水嗎？",
       "choices": [
         { "text": "好的，馬上為您送來！", "effect": { "satisfaction": 10, "professional": 5, "friendly": 10 }, "mood": "happy", "next": null },
         { "text": "等一下喔，我忙完這桌。", "effect": { "satisfaction": -10, "professional": -5, "friendly": -5 }, "mood": "worried", "next": null },
-        { "text": "（沒有回應，轉身離開）", "effect": { "satisfaction": -20, "professional": -15, "friendly": -20 }, "mood": "angry", "next": null }
+        { "text": "（沒有回應，轉身離開）", "effect": { "satisfaction": -20, "professional": -15, "friendly": -20 }, "mood": "angry", "next": null, "sop": "serving-intro" }
       ]
     }
   }

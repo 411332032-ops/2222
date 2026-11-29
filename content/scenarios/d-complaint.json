@@ -7,17 +7,17 @@
   "start": "n1",
   "nodes": {
     "n1": {
-      "customer": "這道菜怎麼等這麼久？我們都等快四十分鐘了。",
+      "customer": "我們點的松露野菇起司厚煎蛋和孩子的肉肉丸怎麼等這麼久？都快四十分鐘了，孩子餓壞了。",
       "choices": [
         { "text": "現在客人比較多啦，您再等一下。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -10 }, "mood": "angry", "next": "n2a", "sop": "complaint-response" },
         { "text": "不是我們的問題，是廚房太慢。", "effect": { "satisfaction": -25, "professional": -20, "friendly": -10 }, "mood": "angry", "next": "n2a", "sop": "complaint-response" },
-        { "text": "真的很抱歉讓您久等了，我立刻去廚房確認進度。", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "neutral", "next": "n2b" }
+        { "text": "真的很抱歉讓您和孩子久等了，我立刻去出餐口確認進度。", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "neutral", "next": "n2b" }
       ]
     },
     "n2a": {
       "customer": "你們服務態度怎麼這樣？我要投訴！",
       "choices": [
-        { "text": "非常抱歉，是我們沒處理好。我請店長來向您說明，並請廚房優先出您的餐點。", "effect": { "satisfaction": 12, "professional": 10, "friendly": 8 }, "mood": "worried", "next": "n3" },
+        { "text": "非常抱歉，是我們沒處理好。我請店長來向您說明，並請廚房優先處理您的餐點。", "effect": { "satisfaction": 12, "professional": 10, "friendly": 8 }, "mood": "worried", "next": "n3" },
         { "text": "那您去投訴吧。", "effect": { "satisfaction": -25, "professional": -20, "friendly": -20 }, "mood": "angry", "next": "n3", "sop": "complaint-response" },
         { "text": "好啦好啦，別生氣嘛。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -10 }, "mood": "confused", "next": "n3", "sop": "complaint-response" }
       ]
@@ -25,15 +25,15 @@
     "n2b": {
       "customer": "好，那大概還要多久？",
       "choices": [
-        { "text": "廚房說再五分鐘就好，先送一份小菜給您，不好意思讓您久等。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 10 }, "mood": "happy", "next": "n3" },
+        { "text": "我剛確認過進度，餐點正在最後出餐，好了我第一時間送來。不好意思讓您久等，我先幫您續上水。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 10 }, "mood": "happy", "next": "n3" },
         { "text": "廚房說還要再等一下。", "effect": { "satisfaction": -10, "professional": -10, "friendly": -5 }, "mood": "worried", "next": "n3", "sop": "complaint-response" },
-        { "text": "我不確定，我再看看。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -10 }, "mood": "angry", "next": "n3" }
+        { "text": "我不確定，我再看看。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -10 }, "mood": "angry", "next": "n3", "sop": "complaint-response" }
       ]
     },
     "n3": {
       "customer": "好吧，我們再等等。",
       "choices": [
-        { "text": "謝謝您的體諒！餐點一好我會第一時間為您送來，也先幫您續上茶水。", "effect": { "satisfaction": 15, "professional": 10, "friendly": 15 }, "mood": "happy", "next": null },
+        { "text": "謝謝您的體諒！餐點一好我會第一時間為您送來，也先幫您續上水。", "effect": { "satisfaction": 15, "professional": 10, "friendly": 15 }, "mood": "happy", "next": null },
         { "text": "好的。（轉身離開）", "effect": { "satisfaction": -5, "professional": -5, "friendly": -10 }, "mood": "neutral", "next": null },
         { "text": "早這樣不就好了嗎。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -20 }, "mood": "angry", "next": null, "sop": "complaint-response" }
       ]
