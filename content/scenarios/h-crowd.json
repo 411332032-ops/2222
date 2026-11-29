@@ -1,0 +1,73 @@
+{
+  "id": "h-crowd",
+  "title": "人多、等位與拍照佔位",
+  "icon": "📸",
+  "tag": "等位與佔位",
+  "customer": { "name": "林小姐", "mood": "worried" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "我們已經等了快四十分鐘了。你看那桌早就吃完了，一直在拍照不走，你們要不要請他們離開？",
+      "choices": [
+        { "text": "謝謝您的耐心等候，真的很抱歉讓您等這麼久。我先確認目前的候位進度，也會留意那桌的狀況，再回報您。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "speak": true },
+        { "text": "我現在就去請他們離開！您馬上就有位子了。", "effect": { "satisfaction": 6, "professional": -12, "friendly": 10 }, "mood": "happy", "next": "n2b", "sop": "crowd-seating", "speak": true },
+        { "text": "我們也沒辦法，客人要坐多久是他們的權利。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -8 }, "mood": "worried", "next": "n2c", "sop": "crowd-seating", "speak": true },
+        { "text": "候位本來就會等，您要不要考慮改天再來？", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c", "sop": "crowd-seating", "speak": true }
+      ]
+    },
+    "n2a": {
+      "customer": "好，那你去確認吧。不過還要等多久？我小孩已經在吵了。",
+      "choices": [
+        { "text": "我去確認，大概的等待狀況回來告訴您。如果方便，我先幫您送上冰水，讓孩子先喝點東西。", "effect": { "satisfaction": 12, "professional": 10, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "最多再等十分鐘，我保證有位子。", "effect": { "satisfaction": 6, "professional": -12, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "crowd-seating" },
+        { "text": "我不確定時間，您再等等。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -6 }, "mood": "worried", "next": "n3b", "sop": "crowd-seating" },
+        { "text": "孩子吵是家長要管吧。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "crowd-seating" }
+      ]
+    },
+    "n2b": {
+      "customer": "太好了！那你快去請他們走，我們就坐那桌。",
+      "choices": [
+        { "text": "不好意思，我剛剛說得太急了。要不要請那桌離開，我請店長來處理，也會盡快幫您安排座位。", "effect": { "satisfaction": 6, "professional": 12, "friendly": 4 }, "mood": "neutral", "next": "n3g" },
+        { "text": "沒問題，我現在就去叫他們讓位。", "effect": { "satisfaction": 5, "professional": -14, "friendly": 6 }, "mood": "happy", "next": "n3b", "sop": "crowd-seating" },
+        { "text": "我試試看吧。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n3b", "sop": "crowd-seating" },
+        { "text": "您自己去說吧。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "crowd-seating" }
+      ]
+    },
+    "n2c": {
+      "customer": "你們這什麼態度？我要找店長！",
+      "choices": [
+        { "text": "對不起，我請店長過來向您說明，也先幫您確認候位順序，讓您知道還要等多久。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "您別氣，等一下我一定讓您第一個進去。", "effect": { "satisfaction": 3, "professional": -12, "friendly": 6 }, "mood": "happy", "next": "n3b", "sop": "crowd-seating" },
+        { "text": "店長在忙，您再等一下。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -6 }, "mood": "worried", "next": "n3b", "sop": "crowd-seating" },
+        { "text": "每個客人都在等啊。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "crowd-seating" }
+      ]
+    },
+    "n3g": {
+      "customer": "好吧。可是那一桌還在拍照，真的很誇張。",
+      "choices": [
+        { "text": "我理解您的感受。我請同事以不打擾的方式，向那桌提醒後面還有客人在候位，也請您再稍候一下。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4" },
+        { "text": "我現在就過去叫他們不要拍了。", "effect": { "satisfaction": 4, "professional": -10, "friendly": 4 }, "mood": "happy", "next": "n4", "sop": "crowd-seating" },
+        { "text": "我們沒辦法管客人拍照。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -8 }, "mood": "worried", "next": "n4", "sop": "crowd-seating" },
+        { "text": "拍照是人家的自由。", "effect": { "satisfaction": -14, "professional": -12, "friendly": -12 }, "mood": "angry", "next": "n4", "sop": "crowd-seating" }
+      ]
+    },
+    "n3b": {
+      "customer": "你說的跟你之前說的又不一樣，到底還要等多久？",
+      "choices": [
+        { "text": "您說得對，我之前說得太肯定了，真的抱歉。現在的狀況我去確認，確認後第一時間告訴您，也請店長協助安排。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4" },
+        { "text": "馬上，真的馬上，我保證。", "effect": { "satisfaction": 2, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n4", "sop": "crowd-seating" },
+        { "text": "我再看看。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4", "sop": "crowd-seating" },
+        { "text": "不然您去問別人。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4", "sop": "crowd-seating" }
+      ]
+    },
+    "n4": {
+      "customer": "好吧，我再等一下。你們人多的時候，真的要處理一下這種狀況。",
+      "choices": [
+        { "text": "謝謝您的建議。我會把這個狀況記錄下來轉告店長，讓之後人多的時候可以更早處理。座位好了我第一時間通知您。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": null },
+        { "text": "您放心，我們以後一定會規定拍照時間！", "effect": { "satisfaction": 4, "professional": -12, "friendly": 6 }, "mood": "happy", "next": null, "sop": "crowd-seating" },
+        { "text": "我會跟店長說。", "effect": { "satisfaction": -8, "professional": -4, "friendly": -4 }, "mood": "worried", "next": null, "sop": "crowd-seating" },
+        { "text": "人多本來就是這樣啊。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null, "sop": "crowd-seating" }
+      ]
+    }
+  }
+}

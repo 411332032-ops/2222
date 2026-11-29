@@ -92,7 +92,8 @@ function renderReview(session, scenario, sopList) {
   section.append(el('h2', null, '建議複習'))
   const misses = session.history
     .map(({ nodeId, choiceIndex }) => scenario.nodes[nodeId].choices[choiceIndex])
-    .filter(choice => choice.sop && (choice.effect?.satisfaction ?? 0) < 0)
+    // an answer can please the customer yet still break the SOP, so professional counts too
+    .filter(choice => choice.sop && ((choice.effect?.satisfaction ?? 0) < 0 || (choice.effect?.professional ?? 0) < 0))
 
   if (!misses.length) {
     section.append(el('p', 'review__ok', '沒有需要特別複習的地方，做得很好！🎉'))

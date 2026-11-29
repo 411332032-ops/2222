@@ -25,8 +25,8 @@ test('real content builds without errors', () => {
   assert.deepEqual(errors, [])
 })
 
-test('the four phase-one scenarios exist', () => {
-  assert.deepEqual(manifest.scenarios.map(s => s.id), ['a-serving', 'b-allergen', 'c-spice', 'd-complaint'])
+test('all eight scenarios exist', () => {
+  assert.deepEqual(manifest.scenarios.map(s => s.id), ['a-serving', 'b-allergen', 'c-spice', 'd-complaint', 'e-wrong-order', 'f-quality', 'g-billing', 'h-crowd'])
   assert.ok(manifest.scenarios.every(s => s.type === 'script'))
 })
 
@@ -60,5 +60,23 @@ for (const entry of manifest.scenarios) {
       }
     }
     assert.ok(scenario.nodes[scenario.start].choices.some(c => c.speak === true))
+  })
+}
+
+// the harder complaint scenarios: every path is exactly four rounds of four choices, and every
+// node offers a tempting answer that pleases the customer now but breaks the SOP (e.g. promising
+// a refund), so the choice is not just "polite vs rude"
+for (const id of ['e-wrong-order', 'f-quality', 'g-billing', 'h-crowd']) {
+  test(`${id}: four choices per node, four rounds, a tempting wrong answer in every node`, () => {
+    const scenario = load(manifest.scenarios.find(s => s.id === id))
+    for (const [nodeId, node] of Object.entries(scenario.nodes)) {
+      assert.equal(node.choices.length, 4, `${nodeId} choices`)
+      assert.ok(
+        node.choices.some(c => c.effect.satisfaction > 0 && c.effect.professional < 0),
+        `${nodeId} needs a pleasing-but-wrong choice`,
+      )
+    }
+    const depths = new Set(allPlaythroughs(scenario).map(p => p.path.length))
+    assert.deepEqual([...depths], [4])
   })
 }

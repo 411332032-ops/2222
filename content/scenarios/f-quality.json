@@ -1,0 +1,73 @@
+{
+  "id": "f-quality",
+  "title": "餐點品質與異物",
+  "icon": "🔍",
+  "tag": "品質與異物",
+  "customer": { "name": "吳先生", "mood": "confused" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "這份巴賽隆納酥炸鱈魚燉飯怎麼是冷的？我們等那麼久，結果送來是涼的。",
+      "choices": [
+        { "text": "非常抱歉讓您吃到涼的餐點。我先幫您收回這份，請廚房重新製作，進度我會隨時回報您。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "speak": true },
+        { "text": "真的不好意思！我請廚房重做，這份我幫您免單，您不用付錢。", "effect": { "satisfaction": 6, "professional": -12, "friendly": 10 }, "mood": "happy", "next": "n2b", "sop": "food-quality", "speak": true },
+        { "text": "可能是送餐的路上涼了，您要不要先吃吃看？", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n2c", "sop": "food-quality", "speak": true },
+        { "text": "我們的餐點都是剛做好才送出的，不會是冷的。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c", "sop": "food-quality", "speak": true }
+      ]
+    },
+    "n2a": {
+      "customer": "好，謝謝你。……欸，等一下，這份飯裡面有一根頭髮耶！",
+      "choices": [
+        { "text": "非常抱歉，我馬上收走這份，請店長親自來向您說明，並請廚房重新製作。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "這太誇張了！今天整桌都幫您免單，我馬上叫廚房全部重做！", "effect": { "satisfaction": 6, "professional": -12, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "food-quality" },
+        { "text": "我先把它挑掉，再幫您加熱一下。", "effect": { "satisfaction": -10, "professional": -12, "friendly": -6 }, "mood": "worried", "next": "n3b", "sop": "food-quality" },
+        { "text": "這不一定是我們的頭髮吧？", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "food-quality" }
+      ]
+    },
+    "n2b": {
+      "customer": "哇，免單嗎？太好了。……等一下，這份飯裡面有一根頭髮耶！",
+      "choices": [
+        { "text": "非常抱歉！我立刻收走，請店長過來。免單的部分也請店長一併向您說明，您不用擔心。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n3g" },
+        { "text": "天啊！這份跟剛剛那份全部都免單，我馬上請廚房重做！", "effect": { "satisfaction": 5, "professional": -12, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "food-quality" },
+        { "text": "我幫您把頭髮挑掉再加熱。", "effect": { "satisfaction": -10, "professional": -12, "friendly": -6 }, "mood": "worried", "next": "n3b", "sop": "food-quality" },
+        { "text": "可能是客人自己的頭髮吧？", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "food-quality" }
+      ]
+    },
+    "n2c": {
+      "customer": "你這什麼態度？而且你看，這裡面還有一根頭髮！",
+      "choices": [
+        { "text": "非常抱歉，我立刻收走，請店長親自過來向您說明，並請廚房重新製作。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "對不起對不起！今天這桌我都請客，您別生氣！", "effect": { "satisfaction": 4, "professional": -12, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "food-quality" },
+        { "text": "我先拿去問廚房。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -6 }, "mood": "worried", "next": "n3b", "sop": "food-quality" },
+        { "text": "不一定是我們的頭髮啦。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "food-quality" }
+      ]
+    },
+    "n3g": {
+      "customer": "好吧，店長來了我再跟他說。你們以後要注意衛生啊。",
+      "choices": [
+        { "text": "您說得對。我會把這件事記錄下來並轉告廚房，也謝謝您告訴我們，讓我們能改進。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4" },
+        { "text": "您放心，我們以後一定不會再發生這種事！", "effect": { "satisfaction": 4, "professional": -8, "friendly": 6 }, "mood": "happy", "next": "n4", "sop": "food-quality" },
+        { "text": "好的，我會跟廚房說。", "effect": { "satisfaction": -6, "professional": -4, "friendly": -4 }, "mood": "worried", "next": "n4", "sop": "food-quality" },
+        { "text": "好啦好啦，都已經處理了。", "effect": { "satisfaction": -14, "professional": -10, "friendly": -12 }, "mood": "angry", "next": "n4", "sop": "food-quality" }
+      ]
+    },
+    "n3b": {
+      "customer": "你們這樣處理我很不滿意，我想知道到底怎麼回事。",
+      "choices": [
+        { "text": "我理解，這件事很嚴重。我請店長現在過來聽您說明，我們會如實記錄，也向廚房了解。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4" },
+        { "text": "我保證今天整桌都免費，您別生氣。", "effect": { "satisfaction": 3, "professional": -12, "friendly": 8 }, "mood": "happy", "next": "n4", "sop": "food-quality" },
+        { "text": "我再去問問看。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4", "sop": "food-quality" },
+        { "text": "只是一根頭髮而已啦。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4", "sop": "food-quality" }
+      ]
+    },
+    "n4": {
+      "customer": "好吧。我只想確認這件事有人負責處理，不要最後不了了之。",
+      "choices": [
+        { "text": "會的。我會把今天的情況記錄下來交給店長跟進，也會請廚房檢討，謝謝您的指正。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": null },
+        { "text": "當然會！我們一定會嚴格處罰相關人員！", "effect": { "satisfaction": 4, "professional": -10, "friendly": 4 }, "mood": "happy", "next": null, "sop": "food-quality" },
+        { "text": "我會跟店長說。", "effect": { "satisfaction": -8, "professional": -4, "friendly": -4 }, "mood": "worried", "next": null, "sop": "food-quality" },
+        { "text": "這應該沒那麼嚴重吧。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null, "sop": "food-quality" }
+      ]
+    }
+  }
+}

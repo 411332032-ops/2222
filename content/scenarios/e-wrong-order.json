@@ -1,0 +1,73 @@
+{
+  "id": "e-wrong-order",
+  "title": "送錯餐與漏餐",
+  "icon": "🍽️",
+  "tag": "送錯與漏餐",
+  "customer": { "name": "周太太", "mood": "confused" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "不好意思，我們點的是昭和塔塔炸雞柳，這盤好像是濟州洋釀炸雞年糕？而且孩子的肉肉丸也還沒來。",
+      "choices": [
+        { "text": "不好意思，是我們送錯了。我先拿回這盤，核對您的點單，也請廚房優先處理昭和塔塔炸雞柳和孩子的肉肉丸。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "speak": true },
+        { "text": "真的很抱歉！這盤您先用沒關係，我請廚房馬上補上炸雞柳，這盤算我們招待您。", "effect": { "satisfaction": 6, "professional": -12, "friendly": 10 }, "mood": "happy", "next": "n2b", "sop": "wrong-order", "speak": true },
+        { "text": "我先去看一下點單，請您稍等。", "effect": { "satisfaction": -8, "professional": -5, "friendly": -8 }, "mood": "worried", "next": "n2c", "sop": "wrong-order", "speak": true },
+        { "text": "可能是點單寫得不清楚，我再確認一下。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c", "sop": "wrong-order", "speak": true }
+      ]
+    },
+    "n2a": {
+      "customer": "謝謝你。對了，這盤我剛剛已經吃了一口，這樣還能換嗎？",
+      "choices": [
+        { "text": "當然可以，是我們的錯。我請店長確認處理方式，這盤先幫您收走，您不用擔心。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "吃過的通常沒辦法退，不過我幫您換一盤新的。", "effect": { "satisfaction": -6, "professional": -12, "friendly": -6 }, "mood": "worried", "next": "n3b", "sop": "wrong-order" },
+        { "text": "沒問題，您慢慢吃，我保證這盤不收您的錢。", "effect": { "satisfaction": 6, "professional": -12, "friendly": 10 }, "mood": "happy", "next": "n3b", "sop": "wrong-order" },
+        { "text": "已經吃過的我也沒辦法。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "wrong-order" }
+      ]
+    },
+    "n2b": {
+      "customer": "真的嗎？那太好了，謝謝！不過廚房說要等多久？孩子餓壞了。",
+      "choices": [
+        { "text": "我先去出餐口確認進度，馬上回報您。招待的部分我請店長確認後再告訴您，免得讓您白等。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 5 }, "mood": "neutral", "next": "n3g" },
+        { "text": "很快，大概五分鐘就好！", "effect": { "satisfaction": 5, "professional": -10, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "wrong-order" },
+        { "text": "我再去問問廚房。", "effect": { "satisfaction": -4, "professional": -3, "friendly": -4 }, "mood": "worried", "next": "n3b", "sop": "wrong-order" },
+        { "text": "廚房在忙，您再等等。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -12 }, "mood": "angry", "next": "n3b", "sop": "wrong-order" }
+      ]
+    },
+    "n2c": {
+      "customer": "你到底有沒有在聽？到底是誰點錯？孩子都餓了！",
+      "choices": [
+        { "text": "對不起，是我們沒處理好。我先幫您收回這盤、核對點單，並請廚房優先出您的餐點。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "我馬上叫店長出來給您免單！", "effect": { "satisfaction": 4, "professional": -12, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "wrong-order" },
+        { "text": "我已經在處理了。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -8 }, "mood": "worried", "next": "n3b", "sop": "wrong-order" },
+        { "text": "點單上寫的就是這樣啊。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "wrong-order" }
+      ]
+    },
+    "n3g": {
+      "customer": "好吧，那麻煩你們快一點。孩子的肉肉丸一定要先出喔。",
+      "choices": [
+        { "text": "好的，我會向廚房確認孩子的肉肉丸優先出，也先幫您續上水。餐點好了第一時間送來。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4" },
+        { "text": "沒問題，一定第一個出！", "effect": { "satisfaction": 4, "professional": -8, "friendly": 6 }, "mood": "happy", "next": "n4", "sop": "wrong-order" },
+        { "text": "好的。", "effect": { "satisfaction": -5, "professional": -4, "friendly": -6 }, "mood": "worried", "next": "n4", "sop": "wrong-order" },
+        { "text": "我們會盡量。", "effect": { "satisfaction": -10, "professional": -8, "friendly": -8 }, "mood": "confused", "next": "n4", "sop": "wrong-order" }
+      ]
+    },
+    "n3b": {
+      "customer": "你剛才說的我都記著喔，結帳的時候我要確認。",
+      "choices": [
+        { "text": "謝謝您的耐心。補償的部分，我請店長在您結帳前親自向您說明，讓您清楚。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4" },
+        { "text": "沒問題，結帳時我跟收銀說一聲就好。", "effect": { "satisfaction": 3, "professional": -10, "friendly": 5 }, "mood": "happy", "next": "n4", "sop": "wrong-order" },
+        { "text": "好的，我再看看。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -6 }, "mood": "worried", "next": "n4", "sop": "wrong-order" },
+        { "text": "那是店長的事，我不清楚。", "effect": { "satisfaction": -14, "professional": -12, "friendly": -12 }, "mood": "angry", "next": "n4", "sop": "wrong-order" }
+      ]
+    },
+    "n4": {
+      "customer": "好吧。最後我想再確認一次：昭和塔塔炸雞柳和孩子的肉肉丸，真的都會送來吧？",
+      "choices": [
+        { "text": "會的。我已經請廚房優先處理，也把您的點單再核對一次。餐點好了我第一時間送來，再次向您道歉。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": null },
+        { "text": "一定會！我保證不會再錯了。", "effect": { "satisfaction": 4, "professional": -8, "friendly": 6 }, "mood": "happy", "next": null, "sop": "wrong-order" },
+        { "text": "應該會吧。", "effect": { "satisfaction": -10, "professional": -8, "friendly": -6 }, "mood": "confused", "next": null, "sop": "wrong-order" },
+        { "text": "都跟您說在處理了。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null, "sop": "wrong-order" }
+      ]
+    }
+  }
+}

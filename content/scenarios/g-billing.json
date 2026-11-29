@@ -1,0 +1,73 @@
+{
+  "id": "g-billing",
+  "title": "結帳與折扣爭議",
+  "icon": "🧾",
+  "tag": "結帳與折扣",
+  "customer": { "name": "蔡先生", "mood": "confused" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "我們點餐的時候，你同事說有附飲品、還折 30 元，怎麼結帳的金額跟我算的不一樣？",
+      "choices": [
+        { "text": "不好意思讓您覺得困惑。我請您一起看一下帳單，也向店長確認折扣與附飲品的規則，確認清楚再給您答覆。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "speak": true },
+        { "text": "沒問題，就照您說的算，我幫您折 30 元。", "effect": { "satisfaction": 6, "professional": -12, "friendly": 10 }, "mood": "happy", "next": "n2b", "sop": "billing-dispute", "speak": true },
+        { "text": "這是系統算的，我也不清楚。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n2c", "sop": "billing-dispute", "speak": true },
+        { "text": "菜單上都有寫，您自己沒看清楚吧。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c", "sop": "billing-dispute", "speak": true }
+      ]
+    },
+    "n2a": {
+      "customer": "好，那你問吧。不過後面還有人在排隊結帳，請快一點。",
+      "choices": [
+        { "text": "謝謝您的體諒。我請同事先幫後面的客人結帳，我現在就請店長過來核對，不會讓您等太久。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "那我先照您說的金額收，之後再跟店長講。", "effect": { "satisfaction": 6, "professional": -12, "friendly": 6 }, "mood": "happy", "next": "n3b", "sop": "billing-dispute" },
+        { "text": "好的，那請您稍等一下。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -4 }, "mood": "worried", "next": "n3b", "sop": "billing-dispute" },
+        { "text": "您先不要催我。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "billing-dispute" }
+      ]
+    },
+    "n2b": {
+      "customer": "太好了。那附飲品也一起算進去吧？我記得你同事也這樣說。",
+      "choices": [
+        { "text": "不好意思，我剛剛答應得太快了。折扣和附飲品的規則我先請店長確認，再給您正確的說明。", "effect": { "satisfaction": 6, "professional": 12, "friendly": 4 }, "mood": "neutral", "next": "n3g" },
+        { "text": "可以啊，反正都是優惠。", "effect": { "satisfaction": 5, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "billing-dispute" },
+        { "text": "這個我不確定耶。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -6 }, "mood": "worried", "next": "n3b", "sop": "billing-dispute" },
+        { "text": "不行，您別得寸進尺。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "billing-dispute" }
+      ]
+    },
+    "n2c": {
+      "customer": "你到底有沒有搞懂？我只是想要一個說明。",
+      "choices": [
+        { "text": "對不起，我剛剛說得不清楚。我現在就請店長來向您說明折扣與附飲品的規則，帳單先保留。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "好啦，我幫您折 30，這樣可以了吧？", "effect": { "satisfaction": 3, "professional": -12, "friendly": -4 }, "mood": "happy", "next": "n3b", "sop": "billing-dispute" },
+        { "text": "我再看看。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -6 }, "mood": "worried", "next": "n3b", "sop": "billing-dispute" },
+        { "text": "規則就是這樣，沒有別的說法。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": "n3b", "sop": "billing-dispute" }
+      ]
+    },
+    "n3g": {
+      "customer": "好吧，那店長什麼時候會過來？我不想一直站在這裡。",
+      "choices": [
+        { "text": "店長現在就過來，請您稍坐。我先把帳單和您點的餐點核對好，讓店長一看就清楚。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4" },
+        { "text": "他馬上就來，不用等太久，我保證。", "effect": { "satisfaction": 4, "professional": -8, "friendly": 5 }, "mood": "happy", "next": "n4", "sop": "billing-dispute" },
+        { "text": "我也不確定。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -6 }, "mood": "worried", "next": "n4", "sop": "billing-dispute" },
+        { "text": "請您耐心等一下。", "effect": { "satisfaction": -10, "professional": -6, "friendly": -10 }, "mood": "confused", "next": "n4", "sop": "billing-dispute" }
+      ]
+    },
+    "n3b": {
+      "customer": "你前後說法不一樣，到底以哪個為準？",
+      "choices": [
+        { "text": "您說得對，我剛才說得太快了，向您道歉。正確的規則，我請店長向您說明。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4" },
+        { "text": "以我剛才說的為準，店長那邊我來說。", "effect": { "satisfaction": 2, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n4", "sop": "billing-dispute" },
+        { "text": "這個我再問問。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4", "sop": "billing-dispute" },
+        { "text": "是您聽錯了吧。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4", "sop": "billing-dispute" }
+      ]
+    },
+    "n4": {
+      "customer": "好吧。我只要一個明確的答案，以後才不會再發生。",
+      "choices": [
+        { "text": "謝謝您的指正。結論我請店長親自向您說明，也會把這次的狀況記錄下來，讓同事點餐時把附飲品和折扣說清楚。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": null },
+        { "text": "沒問題，以後您來，我們一定都給您折 30。", "effect": { "satisfaction": 4, "professional": -12, "friendly": 6 }, "mood": "happy", "next": null, "sop": "billing-dispute" },
+        { "text": "我會跟店長說。", "effect": { "satisfaction": -8, "professional": -4, "friendly": -4 }, "mood": "worried", "next": null, "sop": "billing-dispute" },
+        { "text": "這種小事沒必要這樣吧。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null, "sop": "billing-dispute" }
+      ]
+    }
+  }
+}
