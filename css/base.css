@@ -4,7 +4,7 @@
   --ink: #2b1d16;
   --muted: #7a6657;
   --card: #fffdf8;
-  --accent: #d9482b;
+  --accent: #cc4125; /* white text on this is 4.83:1 (AA needs 4.5:1) */
   --accent-dark: #a8331b;
   --gold: #f2b134;
   --good: #2f9e6b;
