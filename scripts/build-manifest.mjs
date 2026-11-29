@@ -14,8 +14,11 @@ export function buildManifest(rootDir) {
   const errors = []
   const sop = listFiles(path.join(rootDir, 'content/sop'), '.md').map(file => {
     const id = file.slice(0, -'.md'.length)
-    const heading = readText(path.join(rootDir, 'content/sop', file)).match(/^#\s+(.+)$/m)
-    return { id, file: `content/sop/${file}`, title: heading ? heading[1].trim() : id }
+    const text = readText(path.join(rootDir, 'content/sop', file))
+    const heading = text.match(/^#\s+(.+)$/m)
+    // a line starting with 【草稿】 marks the SOP as awaiting the store manager's confirmation
+    const draft = /^【草稿】/m.test(text)
+    return { id, file: `content/sop/${file}`, title: heading ? heading[1].trim() : id, draft }
   })
   const sopIds = sop.map(s => s.id)
 

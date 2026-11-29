@@ -160,7 +160,8 @@ function play(scenario, sopList) {
       ui.sopBody.textContent = 'SOP 載入失敗。'
       ui.sopSource.textContent = ''
     }
-    ui.sopSummary.textContent = `💡 SOP 錦囊：${entry.title}`
+    ui.sopSummary.replaceChildren(`💡 SOP 錦囊：${entry.title}`)
+    if (entry.draft) ui.sopSummary.append(' ', el('span', 'badge-draft', '待確認'))
     ui.sop.hidden = false
     ui.sop.open = open
   }

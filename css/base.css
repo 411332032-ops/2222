@@ -78,6 +78,18 @@ body {
 }
 .notice .btn { margin-top: 8px; }
 
+.badge-draft {
+  display: inline-block;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #7a3d00;
+  background: #ffe3b8;
+  border: 1px solid #e0a24a;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;

@@ -104,7 +104,9 @@ function renderReview(session, scenario, sopList) {
     item.append(el('p', 'review__pick', `你選了：${choice.text}`))
     if (entry) {
       const details = el('details')
-      details.append(el('summary', null, `💡 複習：${entry.title}`))
+      const summary = el('summary', null, `💡 複習：${entry.title}`)
+      if (entry.draft) summary.append(' ', el('span', 'badge-draft', '待確認'))
+      details.append(summary)
       const body = el('pre', 'review__body')
       const source = el('p', 'review__source', `出處：${entry.file}`)
       details.append(body, source)

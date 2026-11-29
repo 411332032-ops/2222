@@ -84,3 +84,17 @@ test('missing or empty content folders yield an empty manifest', () => {
   assert.deepEqual(buildManifest(makeRoot({})).manifest, { scenarios: [], sop: [] })
   assert.deepEqual(buildManifest(makeRoot({ 'content/scenarios/.gitkeep': '' })).manifest, { scenarios: [], sop: [] })
 })
+
+test('sop files with a 【草稿】 line are flagged draft in the manifest', () => {
+  const root = makeRoot({
+    'content/sop/draft-one.md': '# 草稿 SOP\n\n【草稿】待店長確認。\n\n- 要點\n',
+    'content/sop/final-one.md': '# 定稿 SOP\n\n- 要點\n',
+    'content/sop/mentions.md': '# 提到草稿\n\n這份文件提到【草稿】兩個字但不是開頭\n',
+  })
+  const { manifest, errors } = buildManifest(root)
+  assert.deepEqual(errors, [])
+  const byId = Object.fromEntries(manifest.sop.map(s => [s.id, s]))
+  assert.equal(byId['draft-one'].draft, true)
+  assert.equal(byId['final-one'].draft, false)
+  assert.equal(byId['mentions'].draft, false)
+})
