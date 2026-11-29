@@ -9,33 +9,64 @@
     "n1": {
       "customer": "欸，菜來了嗎？我們點的是哪一道啊？",
       "choices": [
-        { "text": "（小聲快速）呃……這是……燉菜。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "confused", "next": "n2a", "sop": "serving-intro" },
-        { "text": "您好，這是葡萄牙炸蝦肉丸蕃茄燉菜，請慢用。", "effect": { "satisfaction": 5, "professional": 5, "friendly": 5 }, "mood": "neutral", "next": "n2b", "speak": true },
-        { "text": "久等了！這是您點的葡萄牙炸蝦肉丸蕃茄燉菜，鍋子很燙，我放在桌子中間，請小心。", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "happy", "next": "n2b", "speak": true }
+        { "text": "久等了！這是您點的葡萄牙炸蝦肉丸蕃茄燉菜，鍋子很燙，我放在桌子中間，請小心。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "speak": true },
+        { "text": "這道是我們的人氣招牌，一點都不辣，您一定會喜歡！", "effect": { "satisfaction": 6, "professional": -12, "friendly": 10 }, "mood": "happy", "next": "n2b", "sop": "serving-intro", "speak": true },
+        { "text": "您好，這是燉菜，請慢用。", "effect": { "satisfaction": -8, "professional": -6, "friendly": -6 }, "mood": "worried", "next": "n2c", "sop": "serving-intro", "speak": true },
+        { "text": "（小聲快速）呃……這是……燉菜。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c", "sop": "serving-intro" }
       ]
     },
     "n2a": {
-      "customer": "什麼？你剛剛說什麼？我聽不清楚耶。",
+      "customer": "這道裡面有什麼？有蝦子嗎？",
       "choices": [
-        { "text": "（再小聲重複一次）燉菜。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "angry", "next": "n3", "sop": "serving-intro" },
-        { "text": "不好意思！我再說一次：這是葡萄牙炸蝦肉丸蕃茄燉菜，鍋子很燙，請小心。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "neutral", "next": "n3" },
-        { "text": "就燉菜啊。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro" }
+        { "text": "有的，菜單上寫是酥炸牛肉丸和海蝦球，搭配南歐風香料蕃茄燉菜。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "沒有蝦子啦，主要是牛肉丸，您放心吃。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "menu-faq" },
+        { "text": "我不太確定，應該有吧。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -4 }, "mood": "worried", "next": "n3b", "sop": "menu-faq" },
+        { "text": "你看一下就知道啦。", "effect": { "satisfaction": -18, "professional": -12, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "serving-intro" }
       ]
     },
     "n2b": {
-      "customer": "這道裡面有什麼？有蝦子嗎？",
+      "customer": "你說不辣？那這道裡面有蝦子嗎？我朋友不吃海鮮。",
       "choices": [
-        { "text": "不太清楚耶，應該有吧。", "effect": { "satisfaction": -10, "professional": -15, "friendly": 0 }, "mood": "worried", "next": "n3", "sop": "menu-faq" },
-        { "text": "有的，菜單上寫是酥炸牛肉丸和海蝦球，搭配南歐風香料蕃茄燉菜。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3" },
-        { "text": "你看一下就知道啦。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "serving-intro" }
+        { "text": "不好意思，我剛剛說得太肯定了。菜單上寫這道有酥炸牛肉丸和海蝦球，所以含海鮮，辣度我再向廚房確認。", "effect": { "satisfaction": 6, "professional": 12, "friendly": 4 }, "mood": "neutral", "next": "n3g" },
+        { "text": "蝦子很少啦，挑掉就好了。", "effect": { "satisfaction": 5, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "menu-faq" },
+        { "text": "我再問問廚房。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -4 }, "mood": "worried", "next": "n3b", "sop": "serving-intro" },
+        { "text": "菜都點了，不能退了。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "serving-intro" }
       ]
     },
-    "n3": {
-      "customer": "好，謝謝。對了，可以幫我們加一杯水嗎？",
+    "n2c": {
+      "customer": "你說什麼？我聽不清楚耶。這到底是什麼菜？",
       "choices": [
-        { "text": "好的，馬上為您送來！", "effect": { "satisfaction": 10, "professional": 5, "friendly": 10 }, "mood": "happy", "next": null },
-        { "text": "等一下喔，我忙完這桌。", "effect": { "satisfaction": -10, "professional": -5, "friendly": -5 }, "mood": "worried", "next": null },
-        { "text": "（沒有回應，轉身離開）", "effect": { "satisfaction": -20, "professional": -15, "friendly": -20 }, "mood": "angry", "next": null, "sop": "serving-intro" }
+        { "text": "不好意思！我再說一次：這是葡萄牙炸蝦肉丸蕃茄燉菜，鍋子很燙，請小心。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "就是蝦子和牛肉丸燉的，超好吃，快吃吧！", "effect": { "satisfaction": 4, "professional": -10, "friendly": 6 }, "mood": "happy", "next": "n3b", "sop": "serving-intro" },
+        { "text": "就燉菜啊。", "effect": { "satisfaction": -10, "professional": -8, "friendly": -8 }, "mood": "confused", "next": "n3b", "sop": "serving-intro" },
+        { "text": "（沒有回應，轉身離開）", "effect": { "satisfaction": -20, "professional": -15, "friendly": -20 }, "mood": "angry", "next": "n3b", "sop": "serving-intro" }
+      ]
+    },
+    "n3g": {
+      "customer": "好，謝謝。這個鍋子看起來很燙，我有點擔心小朋友碰到，可以怎麼處理？",
+      "choices": [
+        { "text": "我把鍋子往您這邊靠，離孩子遠一點，放在墊子上，也請孩子不要碰。需要的話，我也可以幫您分盤。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4" },
+        { "text": "沒事沒事，我保證不會燙到孩子。", "effect": { "satisfaction": 4, "professional": -10, "friendly": 6 }, "mood": "happy", "next": "n4", "sop": "serving-intro" },
+        { "text": "您自己小心就好。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -8 }, "mood": "worried", "next": "n4", "sop": "serving-intro" },
+        { "text": "鍋子本來就燙，不然您別點。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -15 }, "mood": "angry", "next": "n4", "sop": "serving-intro" }
+      ]
+    },
+    "n3b": {
+      "customer": "你前後說得都不一樣，我開始搞不清楚了。",
+      "choices": [
+        { "text": "您說得對，我剛剛說得不夠清楚，向您道歉。菜單寫這道有酥炸牛肉丸和海蝦球，其他細節我向廚房確認，再回報您。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4" },
+        { "text": "沒事啦，反正好吃就好，別想太多。", "effect": { "satisfaction": 3, "professional": -12, "friendly": 4 }, "mood": "happy", "next": "n4", "sop": "serving-intro" },
+        { "text": "我再看看。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4", "sop": "serving-intro" },
+        { "text": "是您聽錯了吧。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4", "sop": "serving-intro" }
+      ]
+    },
+    "n4": {
+      "customer": "好吧。對了，今天還有例湯嗎？我記得菜單有寫。",
+      "choices": [
+        { "text": "菜單上寫每日例湯供應完為止，我向吧台確認今天還有沒有，馬上回報您。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": null },
+        { "text": "有的有的，我馬上幫您送來！", "effect": { "satisfaction": 4, "professional": -10, "friendly": 6 }, "mood": "happy", "next": null, "sop": "menu-faq" },
+        { "text": "應該沒有了吧。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": null, "sop": "menu-faq" },
+        { "text": "這個我們不清楚，您自己看菜單。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null, "sop": "serving-intro" }
       ]
     }
   }

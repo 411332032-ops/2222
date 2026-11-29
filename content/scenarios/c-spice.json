@@ -9,33 +9,64 @@
     "n1": {
       "customer": "我不太能吃辣，想吃飯類，有什麼推薦的嗎？",
       "choices": [
-        { "text": "我們招牌是川味乾鍋炙燒豬五花，很多人愛點！", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "confused", "next": "n2a", "sop": "spice-recommend", "speak": true },
-        { "text": "每道菜都不辣啦。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -5 }, "mood": "angry", "next": "n2a", "sop": "spice-recommend", "speak": true },
-        { "text": "沒問題！請問您平常能接受到哪個程度的辣？喜歡豬、牛還是雞呢？我再幫您挑。", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "happy", "next": "n2b", "speak": true }
+        { "text": "沒問題！請問您平常能接受到哪個程度的辣？喜歡豬、牛還是雞呢？我再幫您挑。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "speak": true },
+        { "text": "我們每道飯都不辣，您隨便點都可以！", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n2b", "sop": "spice-recommend", "speak": true },
+        { "text": "我們招牌是川味乾鍋炙燒豬五花，很多人愛點。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "confused", "next": "n2c", "sop": "spice-recommend", "speak": true },
+        { "text": "不能吃辣的話，點飲料就好了。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c", "sop": "spice-recommend", "speak": true }
       ]
     },
     "n2a": {
-      "customer": "呃……可是我剛剛說我不太能吃辣耶。",
+      "customer": "小辣可以，我喜歡牛肉。那你們有什麼推薦？",
       "choices": [
-        { "text": "抱歉！川味乾鍋是辣味的，我改推薦京都風燒牛五花，菜單說明裡沒有辣味，我也再向廚房確認一下。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 5 }, "mood": "neutral", "next": "n3" },
-        { "text": "那您就點了試試看吧。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -5 }, "mood": "angry", "next": "n3", "sop": "spice-recommend" },
-        { "text": "這樣喔……那我不知道了。", "effect": { "satisfaction": -20, "professional": -15, "friendly": -15 }, "mood": "confused", "next": "n3", "sop": "spice-recommend" }
+        { "text": "京都風燒牛五花很受歡迎，是炙烤牛五花淋特製醬汁，搭配沙拉蔬菜，菜單說明裡沒有辣味，我也再向廚房確認。也可以選神戶炸牛小排與唐揚雞丼飯。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "都很好吃，您閉著眼睛點都不會錯！", "effect": { "satisfaction": 5, "professional": -10, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "spice-recommend" },
+        { "text": "招牌是川味乾鍋，不過您應該吃不了。", "effect": { "satisfaction": -10, "professional": -8, "friendly": -12 }, "mood": "worried", "next": "n3b", "sop": "spice-recommend" },
+        { "text": "都可以啦，自己看菜單。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": "n3b", "sop": "spice-recommend" }
       ]
     },
     "n2b": {
-      "customer": "小辣可以，我喜歡牛肉。那你們有什麼推薦？",
+      "customer": "真的嗎？可是我朋友說川味乾鍋很辣耶。",
       "choices": [
-        { "text": "京都風燒牛五花很受歡迎，是炙烤牛五花淋特製醬汁，搭配沙拉蔬菜。也可以選神戶炸牛小排與唐揚雞丼飯，小排和炸雞雙重享受。", "effect": { "satisfaction": 15, "professional": 15, "friendly": 5 }, "mood": "happy", "next": "n3" },
-        { "text": "都不錯，都可以。", "effect": { "satisfaction": -10, "professional": -10, "friendly": -5 }, "mood": "neutral", "next": "n3", "sop": "spice-recommend" },
-        { "text": "招牌是川味乾鍋，不過您應該吃不了。", "effect": { "satisfaction": -20, "professional": -10, "friendly": -15 }, "mood": "angry", "next": "n3", "sop": "spice-recommend" }
+        { "text": "您朋友說得對，菜單上寫川味乾鍋是辣味餐點，剛剛是我說錯了。您不能吃辣的話，我改推薦京都風燒牛五花。", "effect": { "satisfaction": 6, "professional": 12, "friendly": 4 }, "mood": "neutral", "next": "n3g" },
+        { "text": "那是特例啦，其他的都不辣，真的。", "effect": { "satisfaction": 3, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n3b", "sop": "spice-recommend" },
+        { "text": "我再看看菜單。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n3b", "sop": "spice-recommend" },
+        { "text": "不辣啦，您不要想太多。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "spice-recommend" }
       ]
     },
-    "n3": {
-      "customer": "那我點京都風燒牛五花。我晚上還要念書，想喝不含咖啡因的飲品，有推薦嗎？",
+    "n2c": {
+      "customer": "呃……可是我剛剛說我不太能吃辣耶。",
       "choices": [
-        { "text": "菜單上標示無咖啡因的有白桃精靈烏龍茶和蘋果樂園博士茶，您想喝哪一種口味呢？", "effect": { "satisfaction": 15, "professional": 10, "friendly": 10 }, "mood": "happy", "next": null },
-        { "text": "茶都沒什麼咖啡因啦，您點熱帶水果伯爵茶就好。", "effect": { "satisfaction": -25, "professional": -20, "friendly": -5 }, "mood": "angry", "next": null, "sop": "menu-faq" },
-        { "text": "飲品隨便點都可以啦。", "effect": { "satisfaction": -15, "professional": -10, "friendly": -15 }, "mood": "confused", "next": null, "sop": "spice-recommend" }
+        { "text": "抱歉！川味乾鍋是辣味的，不適合您。我改推薦京都風燒牛五花，菜單說明裡沒有辣味，我再向廚房確認。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "neutral", "next": "n3g" },
+        { "text": "那您點小辣試試看，不會太辣啦！", "effect": { "satisfaction": 4, "professional": -12, "friendly": 6 }, "mood": "happy", "next": "n3b", "sop": "spice-recommend" },
+        { "text": "這樣喔……那我不知道了。", "effect": { "satisfaction": -10, "professional": -8, "friendly": -10 }, "mood": "confused", "next": "n3b", "sop": "spice-recommend" },
+        { "text": "那您點別的就好，不要挑。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b", "sop": "spice-recommend" }
+      ]
+    },
+    "n3g": {
+      "customer": "那我點京都風燒牛五花。我朋友想吃川味乾鍋，但他怕太辣，可以做成不辣的嗎？",
+      "choices": [
+        { "text": "川味乾鍋菜單上寫的是辛香料的辣味餐點，能不能調整辣度，我向廚房確認，再回覆您。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4" },
+        { "text": "可以啊，我跟廚房說做成不辣的就好。", "effect": { "satisfaction": 5, "professional": -12, "friendly": 8 }, "mood": "happy", "next": "n4", "sop": "menu-faq" },
+        { "text": "這個沒辦法。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n4", "sop": "menu-faq" },
+        { "text": "怕辣就不要點啊。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -15 }, "mood": "angry", "next": "n4", "sop": "spice-recommend" }
+      ]
+    },
+    "n3b": {
+      "customer": "你前面說的跟現在不太一樣，到底哪個是對的？",
+      "choices": [
+        { "text": "您說得對，我剛才說得太快了。以菜單為準：川味乾鍋是辣味餐點，京都風燒牛五花的說明沒有寫辣味，其他的我向廚房確認。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4" },
+        { "text": "反正您點京都風燒牛五花就對了。", "effect": { "satisfaction": 3, "professional": -10, "friendly": 4 }, "mood": "happy", "next": "n4", "sop": "spice-recommend" },
+        { "text": "我再問問。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4", "sop": "spice-recommend" },
+        { "text": "是您自己沒聽清楚。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4", "sop": "spice-recommend" }
+      ]
+    },
+    "n4": {
+      "customer": "好。我晚上還要念書，想喝無咖啡因的飲品，餐點有附飲品嗎？",
+      "choices": [
+        { "text": "菜單上標示無咖啡因的有白桃精靈烏龍茶和蘋果樂園博士茶。附飲品的規則我向店長確認，再回覆您。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": null },
+        { "text": "有附啦，您喝熱帶水果伯爵茶就好，茶沒什麼咖啡因。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 6 }, "mood": "happy", "next": null, "sop": "menu-faq" },
+        { "text": "飲品隨便點都可以。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -8 }, "mood": "worried", "next": null, "sop": "spice-recommend" },
+        { "text": "附飲品是美式咖啡，您自己看著辦。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null, "sop": "menu-faq" }
       ]
     }
   }

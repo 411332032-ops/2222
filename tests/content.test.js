@@ -63,10 +63,10 @@ for (const entry of manifest.scenarios) {
   })
 }
 
-// the harder complaint scenarios: every path is exactly four rounds of four choices, and every
+// every scenario is exactly four rounds of four choices, and every
 // node offers a tempting answer that pleases the customer now but breaks the SOP (e.g. promising
 // a refund), so the choice is not just "polite vs rude"
-for (const id of ['e-wrong-order', 'f-quality', 'g-billing', 'h-crowd']) {
+for (const id of ['a-serving', 'b-allergen', 'c-spice', 'd-complaint', 'e-wrong-order', 'f-quality', 'g-billing', 'h-crowd']) {
   test(`${id}: four choices per node, four rounds, a tempting wrong answer in every node`, () => {
     const scenario = load(manifest.scenarios.find(s => s.id === id))
     for (const [nodeId, node] of Object.entries(scenario.nodes)) {
